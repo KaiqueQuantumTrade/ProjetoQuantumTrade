@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - QuantumTrade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ff88;
+            text-decoration: none;
+        }
+
+        .logo svg {
+            margin-right: 10px;
+        }
+
+        .back-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #444;
+        }
+
+        /* Main Layout */
+        .settings-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* Sidebar */
+        .settings-sidebar {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 0;
+            height: fit-content;
+            border: 1px solid #333;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .sidebar-header h2 {
+            color: #00ff88;
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .sidebar-nav {
+            padding: 0;
+        }
+
+        .nav-section {
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-section:last-child {
+            border-bottom: none;
+        }
+
+        .nav-section-title {
+            padding: 15px 20px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .nav-item:hover {
+            background: #2a2a2a;
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: #00ff88;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        /* Main Content */
+        .settings-main {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 0;
+            border: 1px solid #333;
+        }
+
+        .content-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #333;
+        }
+
+        .content-header h1 {
+            color: #fff;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .content-header p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .content-body {
+            padding: 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Account Settings */
+        .profile-section {
+            margin-bottom: 40px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ff88, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .profile-info h2 {
+            color: #fff;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Billing Section */
+        .plan-current {
+            background: #2a2a2a;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px solid #00ff88;
+        }
+
+        .plan-badge {
+            background: #00ff88;
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .plan-details h3 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .plan-details p {
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .upgrade-btn {
+            background: linear-gradient(135deg, #8b5cf6, #00ff88);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .upgrade-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Plans Grid */
+        .billing-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .toggle-container {
+            background: #2a2a2a;
+            border-radius: 25px;
+            padding: 4px;
+            display: flex;
+        }
+
+        .toggle-btn {
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            color: #888;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .toggle-btn.active {
+            background: #00ff88;
+            color: #000;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .plan-card {
+            background: #2a2a2a;
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid #444;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            border-color: #00ff88;
+            transform: translateY(-5px);
+        }
+
+        .plan-card.current {
+            border-color: #00ff88;
+            background: #1a2a1a;
+        }
+
+        .plan-name {
+            color: #00ff88;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            color: #fff;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .plan-period {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .plan-features li {
+            color: #ccc;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .plan-features li::before {
+            content: "✓";
+            color: #00ff88;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .plan-btn.primary {
+            background: linear-gradient(135deg, #00ff88, #8b5cf6);
+            color: #000;
+        }
+
+        .plan-btn.secondary {
+            background: #444;
+            color: #fff;
+            border: 1px solid #666;
+        }
+
+        .plan-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            background: #ef4444;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff88, #8b5cf6);
+            color: #000;
+        }
+
+        .btn-secondary {
+            background: #333;
+            color: #fff;
+            border: 1px solid #555;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="dashboard.html" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="15" stroke="#00ff88" stroke-width="2"/>
+                    <path d="M12 20L16 12L20 20" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 24L16 8L24 24" stroke="#8b5cf6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                QuantumTrade
+            </a>
+            <a href="dashboard.html" class="back-btn">
+                ← Voltar ao Dashboard
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="settings-container">
+        <!-- Sidebar -->
+        <aside class="settings-sidebar">
+            <div class="sidebar-header">
+                <h2>Configurações</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Conta e Segurança</div>
+                    <button class="nav-item active" onclick="showSection('account')">
+                        <span class="nav-icon">👤</span>
+                        <span>Configurações da conta</span>
+                    </button>
+                    <button class="nav-item" onclick="showSection('sessions')">
+                        <span class="nav-icon">🔐</span>
+                        <span>Sessões ativas</span>
+                    </button>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Cobrança</div>
+                    <button class="nav-item" onclick="showSection('billing')">
+                        <span class="nav-icon">💳</span>
+                        <span>Cobranças</span>
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Suporte</div>
+                    <button class="nav-item" onclick="showSection('help')">
+                        <span class="nav-icon">❓</span>
+                        <span>Central de Ajuda</span>
+                    </button>
+                    <button class="nav-item" onclick="showSection('refer')">
+                        <span class="nav-icon">👥</span>
+                        <span>Indique um Amigo</span>
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <button class="nav-item" onclick="logout()">
+                        <span class="nav-icon">🚪</span>
+                        <span>Deslogar</span>
+                    </button>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="settings-main">
+            <!-- Account Settings Section -->
+            <div id="account" class="section active">
+                <div class="content-header">
+                    <h1>Configurações da conta</h1>
+                    <p>Gerencie suas informações pessoais e preferências de conta</p>
+                </div>
+                <div class="content-body">
+                    <div class="profile-section">
+                        <div class="profile-header">
+                            <div class="profile-avatar">K</div>
+                            <div class="profile-info">
+                                <h2>kaique_financas</h2>
+                                <p>kaique.financas@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Nome</label>
+                                <input type="text" id="firstName" class="form-control" value="Kaique" placeholder="Seu nome">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Sobrenome</label>
+                                <input type="text" id="lastName" class="form-control" value="Finanças" placeholder="Seu sobrenome">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" value="kaique.financas@gmail.com" placeholder="seu@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="timezone">Fuso Horário</label>
+                            <select id="timezone" class="form-control">
+                                <option value="America/Sao_Paulo">América/São Paulo (GMT-3)</option>
+                                <option value="America/New_York">América/Nova York (GMT-5)</option>
+                                <option value="Europe/London">Europa/Londres (GMT+0)</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary">Salvar Alterações</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sessions Section -->
+            <div id="sessions" class="section">
+                <div class="content-header">
+                    <h1>Sessões ativas</h1>
+                    <p>Gerencie seus dispositivos conectados e sessões ativas</p>
+                </div>
+                <div class="content-body">
+                    <div class="plan-current">
+                        <h3>Dispositivo Atual</h3>
+                        <p>Chrome no Windows • São Paulo, Brasil</p>
+                        <p><small>Última atividade: Agora</small></p>
+                    </div>
+                    <button class="btn btn-secondary">Desconectar Todos os Dispositivos</button>
+                </div>
+            </div>
+
+            <!-- Billing Section -->
+            <div id="billing" class="section">
+                <div class="content-header">
+                    <h1>Cobranças</h1>
+                    <p>Gerencie seu plano e informações de cobrança</p>
+                </div>
+                <div class="content-body">
+                    <!-- Current Plan -->
+                    <div class="plan-current">
+                        <div class="plan-badge">PLANO ATUAL</div>
+                        <div class="plan-details">
+                            <h3>Plano Free</h3>
+                            <p>3 análises por dia • Indicadores básicos</p>
+                            <button class="upgrade-btn" onclick="showPlans()">Fazer Upgrade</button>
+                        </div>
+                    </div>
+
+                    <!-- Billing Toggle -->
+                    <div class="billing-toggle">
+                        <div class="toggle-container">
+                            <button class="toggle-btn active" onclick="toggleBilling('monthly')">Mensal</button>
+                            <button class="toggle-btn" onclick="toggleBilling('annual')">Anual</button>
+                        </div>
+                    </div>
+
+                    <!-- Plans Grid -->
+                    <div class="plans-grid" id="plansGrid">
+                        <!-- Free Plan -->
+                        <div class="plan-card current">
+                            <div class="plan-name">Free</div>
+                            <div class="plan-price">R$ 0</div>
+                            <div class="plan-period">/mês</div>
+                            <ul class="plan-features">
+                                <li>3 análises por dia</li>
+                                <li>Indicadores básicos</li>
+                                <li>Histórico de 1 dia</li>
+                                <li>Suporte básico</li>
+                            </ul>
+                            <button class="plan-btn secondary" disabled>Plano Atual</button>
+                        </div>
+
+                        <!-- Essential Plan -->
+                        <div class="plan-card">
+                            <div class="plan-name">Essential</div>
+                            <div class="plan-price" data-monthly="99" data-annual="79">R$ 99</div>
+                            <div class="plan-period">/mês</div>
+                            <ul class="plan-features">
+                                <li>10 análises por dia</li>
+                                <li>Todos os indicadores</li>
+                                <li>Histórico de 7 dias</li>
+                                <li>Suporte por e-mail</li>
+                                <li>PDF Export</li>
+                            </ul>
+                            <button class="plan-btn primary" onclick="selectPlan('essential')">Começar Essential</button>
+                        </div>
+
+                        <!-- Pro Plan -->
+                        <div class="plan-card">
+                            <div class="plan-name">Pro</div>
+                            <div class="plan-price" data-monthly="199" data-annual="159">R$ 199</div>
+                            <div class="plan-period">/mês</div>
+                            <ul class="plan-features">
+                                <li>Análises ilimitadas</li>
+                                <li>Todos + indicadores combinados</li>
+                                <li>Histórico de 30 dias</li>
+                                <li>Suporte rápido</li>
+                                <li>IA Prioritária</li>
+                            </ul>
+                            <button class="plan-btn primary" onclick="selectPlan('pro')">Começar Pro</button>
+                        </div>
+
+                        <!-- Premium Plan -->
+                        <div class="plan-card">
+                            <div class="plan-name">Premium</div>
+                            <div class="plan-price" data-monthly="399" data-annual="319">R$ 399</div>
+                            <div class="plan-period">/mês</div>
+                            <ul class="plan-features">
+                                <li>Análises ilimitadas</li>
+                                <li>Todos os recursos Pro</li>
+                                <li>Histórico ilimitado</li>
+                                <li>Suporte 24/7</li>
+                                <li>Recursos Beta</li>
+                            </ul>
+                            <button class="plan-btn primary" onclick="selectPlan('premium')">Começar Premium</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Section -->
+            <div id="help" class="section">
+                <div class="content-header">
+                    <h1>Central de Ajuda</h1>
+                    <p>Encontre respostas para suas dúvidas</p>
+                </div>
+                <div class="content-body">
+                    <div class="plan-current">
+                        <h3>Como posso ajudar?</h3>
+                        <p>Entre em contato conosco através do email: suporte@quantumtrade.com</p>
+                        <p>Ou acesse nossa documentação completa online.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Refer Section -->
+            <div id="refer" class="section">
+                <div class="content-header">
+                    <h1>Indique um Amigo</h1>
+                    <p>Ganhe recompensas indicando novos usuários</p>
+                </div>
+                <div class="content-body">
+                    <div class="plan-current">
+                        <h3>Seu Link de Indicação</h3>
+                        <p>https://quantumtrade.com/ref/kaique_financas</p>
+                        <button class="btn btn-primary">Copiar Link</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentBilling = 'monthly';
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked nav item
+            event.target.closest('.nav-item').classList.add('active');
+        }
+
+        function showPlans() {
+            showSection('billing');
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector('[onclick="showSection(\'billing\')"]').classList.add('active');
+        }
+
+        function toggleBilling(type) {
+            currentBilling = type;
+            
+            // Update toggle buttons
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update prices
+            const planCards = document.querySelectorAll('.plan-card');
+            planCards.forEach(card => {
+                const priceElement = card.querySelector('.plan-price');
+                if (priceElement && priceElement.dataset.monthly) {
+                    const monthlyPrice = priceElement.dataset.monthly;
+                    const annualPrice = priceElement.dataset.annual;
+                    
+                    if (type === 'annual') {
+                        priceElement.textContent = `R$ ${annualPrice}`;
+                        card.querySelector('.plan-period').textContent = '/mês';
+                        
+                        // Add discount badge if not exists
+                        if (!card.querySelector('.discount-badge')) {
+                            const badge = document.createElement('div');
+                            badge.className = 'discount-badge';
+                            badge.textContent = '20% desconto';
+                            card.appendChild(badge);
+                        }
+                    } else {
+                        priceElement.textContent = `R$ ${monthlyPrice}`;
+                        card.querySelector('.plan-period').textContent = '/mês';
+                        
+                        // Remove discount badge
+                        const badge = card.querySelector('.discount-badge');
+                        if (badge) {
+                            badge.remove();
+                        }
+                    }
+                }
+            });
+        }
+
+        function selectPlan(planName) {
+            alert(`Selecionando plano ${planName}. Redirecionando para pagamento...`);
+            // Aqui você implementaria a lógica de pagamento
+        }
+
+        function logout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default billing to monthly
+            toggleBilling('monthly');
+        });
+    </script>
+</body>
+</html>
+
